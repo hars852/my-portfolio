@@ -1,68 +1,46 @@
-import { useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { Component } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
 import { ThemeProvider } from './context/ThemeContext'
-import Sidebar from './components/Sidebar'
-import Navbar from './components/Navbar'
-import Dashboard from './pages/Dashboard'
-import About from './pages/About'
-import Skills from './pages/Skills'
-import Experience from './pages/Experience'
-import Projects from './pages/Projects'
-import Certifications from './pages/Certifications'
-import Education from './pages/Education'
+import WorldExperience from './components/world/WorldExperience'
 import Resume from './pages/Resume'
-import Contact from './pages/Contact'
 import HireMe from './pages/HireMe'
-import './App.css'
+import './styles/world.css'
 
-function AppLayout() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const location = useLocation()
+class WorldErrorBoundary extends Component {
+  constructor(props) {
+    super(props)
+    this.state = { hasError: false, message: '' }
+  }
 
-  // Automatically scroll to top and close mobile sidebar whenever route changes
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-    setMobileMenuOpen(false)
-  }, [location.pathname])
+  static getDerivedStateFromError(error) {
+    return { hasError: true, message: error?.message || 'Unexpected rendering error' }
+  }
 
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="utility-standalone-shell" style={{ color: '#e2e8f0' }}>
+          <h2>Unable to load this view</h2>
+          <p style={{ color: '#94a3b8', margin: '8px 0 18px' }}>{this.state.message}</p>
+          <a href="/" className="hud-pill-btn">Return to Portfolio Home</a>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
+
+function StandaloneUtilityShell({ children }) {
   return (
-    <div className="app-layout">
-      {/* Backdrop overlay for mobile drawer */}
-      <div
-        className={`sidebar-backdrop ${mobileMenuOpen ? 'active' : ''}`}
-        onClick={() => setMobileMenuOpen(false)}
-        aria-hidden="true"
-      />
-
-      {/* Sidebar with mobile toggle state and auto-close callback */}
-      <Sidebar
-        isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
-      />
-
-      {/* Main Content Area with Sticky Navbar */}
-      <main className="main-content">
-        {/* Sticky Top Navbar for Desktop & Mobile */}
-        <Navbar
-          isMobileOpen={mobileMenuOpen}
-          onToggleMobile={() => setMobileMenuOpen((prev) => !prev)}
-        />
-
-        <div className="main-bg" />
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/skills" element={<Skills />} />
-          <Route path="/experience" element={<Experience />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/certifications" element={<Certifications />} />
-          <Route path="/education" element={<Education />} />
-          <Route path="/resume" element={<Resume />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/hire-me" element={<HireMe />} />
-          <Route path="/hire" element={<HireMe />} />
-        </Routes>
-      </main>
+    <div className="utility-standalone-shell">
+      <div className="utility-topbar">
+        <Link to="/" className="hud-pill-btn">
+          <ArrowLeft size={15} />
+          <span>Back to 3D Portfolio World</span>
+        </Link>
+      </div>
+      <div className="utility-inner">{children}</div>
     </div>
   )
 }
@@ -70,9 +48,46 @@ function AppLayout() {
 export default function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
-        <AppLayout />
-      </BrowserRouter>
+      <WorldErrorBoundary>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<WorldExperience />} />
+            <Route path="/about" element={<WorldExperience />} />
+            <Route path="/education" element={<WorldExperience />} />
+            <Route path="/certifications" element={<WorldExperience />} />
+            <Route path="/projects" element={<WorldExperience />} />
+            <Route path="/experience" element={<WorldExperience />} />
+            <Route path="/skills" element={<WorldExperience />} />
+            <Route path="/contact" element={<WorldExperience />} />
+
+            <Route
+              path="/resume"
+              element={
+                <StandaloneUtilityShell>
+                  <Resume />
+                </StandaloneUtilityShell>
+              }
+            />
+            <Route
+              path="/hire-me"
+              element={
+                <StandaloneUtilityShell>
+                  <HireMe />
+                </StandaloneUtilityShell>
+              }
+            />
+            <Route
+              path="/hire"
+              element={
+                <StandaloneUtilityShell>
+                  <HireMe />
+                </StandaloneUtilityShell>
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </WorldErrorBoundary>
     </ThemeProvider>
   )
 }
