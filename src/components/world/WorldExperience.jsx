@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import { doorsData } from '../../data/portfolioData'
 import ThreeWorld from '../three/ThreeWorld'
 import { LiquidSvgFilters, LiquidCursor, LiquidTransition } from '../effects/LiquidEffects'
@@ -88,16 +89,23 @@ export default function WorldExperience() {
   const handleEnterWorld = useCallback(() => {
     if (enteringWorld) return
     setEnteringWorld(true)
-    setTransitionState({ active: true, accent: '#8b5cf6', label: 'Entering Corridor...' })
 
-    setTimeout(() => {
+    if (webglSupported) {
+      // Let the closed front doors visibly swing open and camera glide through before showing the corridor HUD
+      setTimeout(() => {
+        setTransitionState({ active: true, accent: '#8b5e3c', label: 'Entering Hallway...' })
+      }, 850)
+      setTimeout(() => {
+        setEnteredCorridor(true)
+        setEnteringWorld(false)
+      }, 1150)
+      setTimeout(() => {
+        setTransitionState({ active: false, accent: '#8b5e3c', label: '' })
+      }, 1550)
+    } else {
       setEnteredCorridor(true)
       setEnteringWorld(false)
-    }, webglSupported ? 950 : 420)
-
-    setTimeout(() => {
-      setTransitionState({ active: false, accent: '#8b5cf6', label: '' })
-    }, webglSupported ? 1450 : 720)
+    }
   }, [enteringWorld, webglSupported])
 
   const handleSelectDoor = useCallback((doorId) => {
@@ -205,14 +213,25 @@ export default function WorldExperience() {
         />
       )}
 
-      {/* Phase 3: Active Story Room */}
+      {/* Phase 3: Active Story Room wrapped in 4D Page-Turn AnimatePresence */}
       {phase === 'room' && ActiveRoomComponent && (
         <RoomShell
           roomId={activeRoomId}
           onBackToCorridor={handleBackToCorridor}
           onNavigateRoom={handleNavigateRoom}
         >
-          <ActiveRoomComponent />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeRoomId}
+              style={{ transformStyle: 'preserve-3d' }}
+              initial={{ opacity: 0, rotateY: -6, scale: 0.97 }}
+              animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+              exit={{ opacity: 0, rotateY: 6, scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 140, damping: 18, mass: 0.9 }}
+            >
+              <ActiveRoomComponent />
+            </motion.div>
+          </AnimatePresence>
         </RoomShell>
       )}
     </div>

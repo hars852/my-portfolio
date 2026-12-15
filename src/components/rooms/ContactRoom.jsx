@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Mail, Phone, MapPin, Copy, Check, Send, ExternalLink, MessageSquare, Paperclip } from 'lucide-react'
 import { profileData } from '../../data/portfolioData'
+import TiltCard4D from '../effects/TiltCard4D'
 
 export default function ContactRoom() {
   const [copied, setCopied] = useState('')
@@ -81,13 +82,13 @@ export default function ContactRoom() {
       </div>
 
       <div className="sketch-contact-grid">
-        {/* Left: Pinned Calling Cards & Taped Social Labels */}
+        {/* Left: Pinned 4D Calling Cards & Taped Social Labels */}
         <div className="sketch-calling-col">
-          <motion.div
+          <TiltCard4D
             className="sketch-calling-card"
             style={{ '--card-rot': '-0.6deg' }}
-            whileHover={{ y: -3, rotate: 0 }}
-            transition={{ type: 'spring', stiffness: 200, damping: 16 }}
+            maxTilt={4}
+            liftZ={14}
           >
             <span className="pushpin pin-red" aria-hidden="true" />
             <div className="calling-icon"><Mail size={19} /></div>
@@ -103,13 +104,13 @@ export default function ContactRoom() {
             >
               {copied === 'email' ? <Check size={15} /> : <Copy size={15} />}
             </button>
-          </motion.div>
+          </TiltCard4D>
 
-          <motion.div
+          <TiltCard4D
             className="sketch-calling-card"
             style={{ '--card-rot': '0.5deg' }}
-            whileHover={{ y: -3, rotate: 0 }}
-            transition={{ type: 'spring', stiffness: 200, damping: 16 }}
+            maxTilt={4}
+            liftZ={14}
           >
             <span className="pushpin pin-red" aria-hidden="true" />
             <Paperclip size={16} className="calling-clip" aria-hidden="true" />
@@ -126,13 +127,13 @@ export default function ContactRoom() {
             >
               {copied === 'phone' ? <Check size={15} /> : <Copy size={15} />}
             </button>
-          </motion.div>
+          </TiltCard4D>
 
-          <motion.div
+          <TiltCard4D
             className="sketch-calling-card"
             style={{ '--card-rot': '-0.4deg' }}
-            whileHover={{ y: -3, rotate: 0 }}
-            transition={{ type: 'spring', stiffness: 200, damping: 16 }}
+            maxTilt={4}
+            liftZ={14}
           >
             <span className="pushpin pin-red" aria-hidden="true" />
             <span className="tape-corner tc-tl" aria-hidden="true" />
@@ -141,7 +142,7 @@ export default function ContactRoom() {
               <small>Location</small>
               <strong>{profileData.location}</strong>
             </div>
-          </motion.div>
+          </TiltCard4D>
 
           <div className="sketch-social-stack">
             <a href={profileData.githubUrl} target="_blank" rel="noreferrer" className="sketch-social-tape">
@@ -215,24 +216,34 @@ export default function ContactRoom() {
           </label>
 
           <div className="stationery-actions">
-            <button type="submit" className="sketch-dispatch-btn primary">
+            <motion.button
+              type="submit"
+              className="sketch-dispatch-btn primary"
+              whileTap={{ scale: 0.96, y: 2 }}
+            >
               <Send size={15} />
               <span>Send via Email</span>
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
               className="sketch-dispatch-btn"
               onClick={() => handleDispatch('whatsapp')}
+              whileTap={{ scale: 0.96, y: 2 }}
             >
               <MessageSquare size={15} />
               <span>Send via WhatsApp</span>
-            </button>
+            </motion.button>
           </div>
 
           {sentMode && (
-            <div className="stationery-status">
-              Transmission prepared for {sentMode === 'whatsapp' ? 'WhatsApp' : 'your Email client'}!
-            </div>
+            <motion.div
+              className="stationery-status postmark-dispatch-seal"
+              initial={{ scale: 0.85, rotate: -4, opacity: 0 }}
+              animate={{ scale: 1, rotate: -1, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 220, damping: 16 }}
+            >
+              ✓ DISPATCHED · Transmission prepared for {sentMode === 'whatsapp' ? 'WhatsApp' : 'your Email client'}!
+            </motion.div>
           )}
         </form>
       </div>

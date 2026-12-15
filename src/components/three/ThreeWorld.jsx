@@ -97,11 +97,11 @@ function createDoorPanelTexture() {
   canvas.height = 512
   const ctx = canvas.getContext('2d')
 
-  ctx.fillStyle = '#b9824e'
+  ctx.fillStyle = '#c89560'
   ctx.fillRect(0, 0, 256, 512)
 
   // Subtle wood grain & ink lines
-  ctx.strokeStyle = 'rgba(43, 33, 24, 0.25)'
+  ctx.strokeStyle = 'rgba(61, 40, 22, 0.24)'
   ctx.lineWidth = 2
   for (let x = 14; x < 256; x += 22) {
     ctx.beginPath()
@@ -111,11 +111,11 @@ function createDoorPanelTexture() {
   }
 
   // Carved upper & lower panels with ink borders
-  ctx.strokeStyle = '#2b2118'
+  ctx.strokeStyle = '#3b2616'
   ctx.lineWidth = 5
   ctx.strokeRect(4, 4, 248, 504)
 
-  ctx.fillStyle = '#a87240'
+  ctx.fillStyle = '#b5804b'
   ctx.fillRect(32, 38, 192, 185)
   ctx.strokeRect(32, 38, 192, 185)
 
@@ -430,8 +430,8 @@ export default function ThreeWorld({
       roughness: 0.72,
     })
     const inkTrimMat = new THREE.MeshStandardMaterial({
-      color: 0x3b2c20,
-      roughness: 0.75,
+      color: 0x8c5a35,
+      roughness: 0.6,
     })
     const ceilingMat = new THREE.MeshStandardMaterial({
       color: 0xf9f2e4,
@@ -440,12 +440,12 @@ export default function ThreeWorld({
     const doorPanelTex = createDoorPanelTexture()
     const oakWoodMat = new THREE.MeshStandardMaterial({
       map: doorPanelTex,
-      color: 0xc9935f,
-      roughness: 0.56,
+      color: 0xffffff,
+      roughness: 0.54,
     })
     const teakWoodMat = new THREE.MeshStandardMaterial({
       map: doorPanelTex,
-      color: 0xa46d3d,
+      color: 0xe6c7a8,
       roughness: 0.54,
     })
     const beigePlasticMat = new THREE.MeshStandardMaterial({
@@ -573,97 +573,115 @@ export default function ThreeWorld({
     })
 
     // =========================================================================
-    // 1990s RETRO DEVELOPER WORKSPACE (RIGHT SIDE)
+    // DEVELOPER WORKSPACE TABLE (RIGHT CORNER OF LANDING ROOM)
     // =========================================================================
     const deskGroup = new THREE.Group()
-    deskGroup.position.set(4.1, 0, 2.35)
+    deskGroup.position.set(4.15, 0, 2.35)
     deskGroup.rotation.y = -0.32
     entranceGroup.add(deskGroup)
 
-    // Wooden Desk
-    const deskTop = new THREE.Mesh(new THREE.BoxGeometry(3.35, 0.12, 1.5), oakWoodMat)
+    // Natural Wooden Desk Top & Legs
+    const deskTop = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.11, 1.45), oakWoodMat)
     deskTop.position.set(0, 1.15, 0)
     deskGroup.add(deskTop)
     ;[
-      [-1.45, 0.57, -0.58],
-      [1.45, 0.57, -0.58],
-      [-1.45, 0.57, 0.58],
-      [1.45, 0.57, 0.58],
+      [-1.4, 0.57, -0.56],
+      [1.4, 0.57, -0.56],
+      [-1.4, 0.57, 0.56],
+      [1.4, 0.57, 0.56],
     ].forEach(([lx, ly, lz]) => {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.14, 0.1), darkInkMat)
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.09, 1.14, 0.09), teakWoodMat)
       leg.position.set(lx, ly, lz)
       deskGroup.add(leg)
     })
 
-    // Chunky 1990s Beige CRT Monitor with Retro Green Code
+    // Open Laptop with Syntax-Highlighted Code Screen
     const crtTex = createRetroCrtTexture()
-    const crtGroup = new THREE.Group()
-    crtGroup.position.set(0.1, 1.72, -0.22)
-    const crtBody = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.92, 0.82), beigePlasticMat)
-    const crtScreen = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.88, 0.68),
+    const laptopBase = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.04, 0.78), beigePlasticMat)
+    laptopBase.position.set(0.28, 1.22, 0.16)
+    laptopBase.rotation.y = -0.14
+    const laptopKeys = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.015, 0.44), darkInkMat)
+    laptopKeys.position.set(0.27, 1.245, 0.22)
+    laptopKeys.rotation.y = -0.14
+
+    const laptopLid = new THREE.Group()
+    laptopLid.position.set(0.32, 1.24, -0.22)
+    laptopLid.rotation.y = -0.14
+    laptopLid.rotation.x = -0.22
+    const lidShell = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.76, 0.04), beigePlasticMat)
+    lidShell.position.set(0, 0.38, 0)
+    const codeScreen = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.04, 0.66),
       new THREE.MeshBasicMaterial({ map: crtTex })
     )
-    crtScreen.position.set(0, 0.04, 0.42)
-    const crtStand = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.14, 0.5), beigePlasticMat)
-    crtStand.position.set(0, -0.5, 0)
-    crtGroup.add(crtBody, crtScreen, crtStand)
-    deskGroup.add(crtGroup)
+    codeScreen.position.set(0, 0.38, 0.025)
+    laptopLid.add(lidShell, codeScreen)
+    deskGroup.add(laptopBase, laptopKeys, laptopLid)
 
-    // Vintage Beige Desktop PC Tower
-    const pcTower = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.96, 0.85), beigePlasticMat)
-    pcTower.position.set(1.18, 1.68, -0.15)
-    const floppySlot = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.05, 0.02), darkInkMat)
-    floppySlot.position.set(1.18, 1.92, 0.28)
-    deskGroup.add(pcTower, floppySlot)
+    // Warm Brass Desk Lamp (Left of Laptop)
+    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 0.05, 16), brassMat)
+    lampBase.position.set(-1.12, 1.23, -0.18)
+    const lampArm = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.72, 10), brassMat)
+    lampArm.position.set(-1.12, 1.58, -0.18)
+    const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.22, 16), brassMat)
+    lampShade.position.set(-0.96, 1.9, -0.18)
+    lampShade.rotation.z = -0.45
+    const lampBulb = new THREE.Mesh(
+      new THREE.SphereGeometry(0.07, 12, 12),
+      new THREE.MeshBasicMaterial({ color: 0xfff3c4 })
+    )
+    lampBulb.position.set(-0.92, 1.82, -0.18)
+    deskGroup.add(lampBase, lampArm, lampShade, lampBulb)
 
-    // Bulky 90s Laptop on Left of Desk
-    const laptopBase = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.07, 0.48), beigePlasticMat)
-    laptopBase.position.set(-1.05, 1.24, 0.2)
-    laptopBase.rotation.y = 0.25
-    const laptopLid = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.46, 0.05), beigePlasticMat)
-    laptopLid.position.set(-1.14, 1.48, 0.02)
-    laptopLid.rotation.y = 0.25
-    laptopLid.rotation.x = -0.2
-    deskGroup.add(laptopBase, laptopLid)
+    // Ceramic Coffee Mug & Resting Spoon
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.085, 0.2, 16), wainscotingMat)
+    mug.position.set(-0.56, 1.3, 0.24)
+    const coffeeTop = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.088, 0.088, 0.02, 16),
+      darkInkMat
+    )
+    coffeeTop.position.set(-0.56, 1.395, 0.24)
+    const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.015, 0.03), beigePlasticMat)
+    spoon.position.set(-0.42, 1.215, 0.42)
+    spoon.rotation.y = 0.4
+    deskGroup.add(mug, coffeeTop, spoon)
 
-    // Beige Mechanical Keyboard, Mouse & Floppy Disks
-    const keyboard = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.05, 0.28), beigePlasticMat)
-    keyboard.position.set(0.05, 1.23, 0.34)
-    const mouseMesh = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.04, 0.18), beigePlasticMat)
-    mouseMesh.position.set(0.6, 1.23, 0.36)
-    const floppy1 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.02, 0.18), darkInkMat)
-    floppy1.position.set(-0.52, 1.22, 0.42)
-    const floppy2 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.02, 0.18), mugMat)
-    floppy2.position.set(-0.5, 1.24, 0.4)
-    floppy2.rotation.y = 0.25
-    deskGroup.add(keyboard, mouseMesh, floppy1, floppy2)
+    // Small Potted Plant (Right Corner of Desk)
+    const potMat = new THREE.MeshStandardMaterial({ color: 0xb45339, roughness: 0.72 })
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x4d7c4f, roughness: 0.75 })
+    const deskPot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.22, 16), potMat)
+    deskPot.position.set(1.28, 1.31, -0.25)
+    const deskPlant = new THREE.Mesh(new THREE.DodecahedronGeometry(0.2, 1), leafMat)
+    deskPlant.position.set(1.28, 1.54, -0.25)
+    deskGroup.add(deskPot, deskPlant)
 
-    // Coffee Mug & Retro Desk Lamp
-    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.18, 14), mugMat)
-    mug.position.set(0.82, 1.3, 0.42)
-    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.05, 14), darkInkMat)
-    lampBase.position.set(-1.38, 1.23, -0.35)
-    const lampArm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.62, 10), darkInkMat)
-    lampArm.position.set(-1.38, 1.54, -0.35)
-    const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.2, 14), oakWoodMat)
-    lampShade.position.set(-1.25, 1.82, -0.35)
-    lampShade.rotation.z = -0.4
-    deskGroup.add(mug, lampBase, lampArm, lampShade)
+    // Fountain Pen & Paper
+    const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.34, 8), darkInkMat)
+    pen.rotation.z = Math.PI / 2
+    pen.rotation.y = 0.35
+    pen.position.set(-0.82, 1.22, 0.38)
+    deskGroup.add(pen)
 
-    // Vintage Swivel Chair
+    // Tucked-in Wooden Desk Chair
     const chairGroup = new THREE.Group()
-    chairGroup.position.set(0.1, 0, 1.18)
-    chairGroup.rotation.y = 0.16
-    const chairSeat = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.1, 0.68), darkInkMat)
+    chairGroup.position.set(0.18, 0, 1.15)
+    chairGroup.rotation.y = 0.2
+    const chairSeat = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.09, 0.68), teakWoodMat)
     chairSeat.position.set(0, 0.72, 0)
-    const chairBack = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.85, 0.08), darkInkMat)
-    chairBack.position.set(0, 1.2, 0.3)
-    const chairStem = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.62, 10), darkInkMat)
-    chairStem.position.set(0, 0.38, 0)
-    const chairBase = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.05, 5), darkInkMat)
-    chairBase.position.set(0, 0.05, 0)
-    chairGroup.add(chairSeat, chairBack, chairStem, chairBase)
+    const chairBack = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.85, 0.08), oakWoodMat)
+    chairBack.position.set(0, 1.18, 0.3)
+    const chairLegs = [
+      [-0.3, 0.35, -0.28],
+      [0.3, 0.35, -0.28],
+      [-0.3, 0.35, 0.28],
+      [0.3, 0.35, 0.28],
+    ]
+    chairLegs.forEach(([cx, cy, cz]) => {
+      const cLeg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.7, 0.07), teakWoodMat)
+      cLeg.position.set(cx, cy, cz)
+      chairGroup.add(cLeg)
+    })
+    chairGroup.add(chairSeat, chairBack)
     deskGroup.add(chairGroup)
 
     // =========================================================================
@@ -691,6 +709,25 @@ export default function ThreeWorld({
     const rightCrown = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 38), inkTrimMat)
     rightCrown.position.set(4.35, 5.72, -14)
     corridorGroup.add(leftWainscot, rightWainscot, leftCrown, rightCrown)
+
+    // Hanging Corridor Ceiling Lamps with gentle ambient sway
+    const hangingLamps = []
+    for (let z = 0; z >= -26; z -= 6.5) {
+      const lampPivot = new THREE.Group()
+      lampPivot.position.set(0, 5.85, z)
+      const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.75, 8), darkInkMat)
+      cord.position.set(0, -0.38, 0)
+      const shade = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.24, 18), darkInkMat)
+      shade.position.set(0, -0.78, 0)
+      const bulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.11, 12, 12),
+        new THREE.MeshBasicMaterial({ color: 0xfff5d6 })
+      )
+      bulb.position.set(0, -0.88, 0)
+      lampPivot.add(cord, shade, bulb)
+      corridorGroup.add(lampPivot)
+      hangingLamps.push(lampPivot)
+    }
 
     // Gallery Frames along Hallway
     ;[
@@ -835,12 +872,14 @@ export default function ThreeWorld({
     window.addEventListener('resize', onResize)
 
     let animId = 0
+    const clock = new THREE.Clock()
     let prevEntering = false
     let prevOpeningId = null
     let prevPhase = stateRef.current.phase
 
     const animate = () => {
       animId = requestAnimationFrame(animate)
+      const elapsed = clock.getElapsedTime()
       const {
         phase: curPhase,
         corridorProgress: curProgress,
@@ -848,6 +887,10 @@ export default function ThreeWorld({
         openingDoorId: curOpening,
         enteringWorld: curEntering,
       } = stateRef.current
+
+      hangingLamps.forEach((lamp, li) => {
+        lamp.rotation.z = Math.sin(elapsed * 1.1 + li * 0.9) * 0.025
+      })
 
       if (curEntering && !prevEntering) {
         gsap.to(leftPivot.rotation, { y: -1.42, duration: 0.85, ease: 'power3.out' })
@@ -940,6 +983,8 @@ export default function ThreeWorld({
       darkInkMat.dispose()
       brassMat.dispose()
       mugMat.dispose()
+      potMat.dispose()
+      leafMat.dispose()
       envTexture.dispose()
       pmremGenerator.dispose()
       renderer.dispose()

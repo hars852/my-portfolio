@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { ArrowLeft, ChevronLeft, ChevronRight, FileText, Sparkles } from 'lucide-react'
 import { doorsData } from '../../data/portfolioData'
 
@@ -11,10 +12,16 @@ export default function RoomShell({ roomId, onBackToCorridor, onNavigateRoom, ch
   return (
     <div className="room-shell" style={{ '--room-accent': currentDoor.accent, '--room-glow': currentDoor.glow }}>
       <header className="room-topbar">
-        <button type="button" className="hud-pill-btn" onClick={onBackToCorridor}>
+        <motion.button
+          type="button"
+          className="hud-pill-btn"
+          onClick={onBackToCorridor}
+          whileTap={{ scale: 0.96, y: 2 }}
+          transition={{ type: 'spring', stiffness: 320, damping: 20 }}
+        >
           <ArrowLeft size={15} />
           <span>Back to Corridor</span>
-        </button>
+        </motion.button>
 
         <div className="room-chapter-pill">
           <span className="room-num">DOOR {currentDoor.number}</span>
@@ -38,35 +45,46 @@ export default function RoomShell({ roomId, onBackToCorridor, onNavigateRoom, ch
         <div className="room-inner-container">{children}</div>
 
         <footer className="room-footer-nav">
-          <button
+          <motion.button
             type="button"
             className="room-nav-card"
             onClick={() => onNavigateRoom(prevDoor.id)}
             style={{ '--nav-accent': prevDoor.accent }}
+            whileHover={{ y: -2, scale: 1.01 }}
+            whileTap={{ scale: 0.97, y: 2 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 18 }}
           >
             <ChevronLeft size={18} />
             <div>
               <small>Previous Door · {prevDoor.number}</small>
               <strong>{prevDoor.subtitle}</strong>
             </div>
-          </button>
+          </motion.button>
 
-          <button type="button" className="hud-pill-btn" onClick={onBackToCorridor}>
+          <motion.button
+            type="button"
+            className="hud-pill-btn"
+            onClick={onBackToCorridor}
+            whileTap={{ scale: 0.97, y: 2 }}
+          >
             Return to 3D Corridor
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
             className="room-nav-card align-right"
             onClick={() => onNavigateRoom(nextDoor.id)}
             style={{ '--nav-accent': nextDoor.accent }}
+            whileHover={{ y: -2, scale: 1.01 }}
+            whileTap={{ scale: 0.97, y: 2 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 18 }}
           >
             <div>
               <small>Next Door · {nextDoor.number}</small>
               <strong>{nextDoor.subtitle}</strong>
             </div>
             <ChevronRight size={18} />
-          </button>
+          </motion.button>
         </footer>
       </main>
     </div>

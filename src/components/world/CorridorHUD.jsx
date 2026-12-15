@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import {
   ArrowLeft, Compass, FileText, Sparkles, Paperclip,
   ChevronUp, ChevronDown
 } from 'lucide-react'
 import { doorsData, profileData } from '../../data/portfolioData'
+import TiltCard4D from '../effects/TiltCard4D'
 
 function DoorPolaroidIllustration({ doorId }) {
   if (doorId === 'about') {
@@ -122,8 +122,9 @@ export default function CorridorHUD({
           </div>
           <div className="polaroid-doors-grid">
             {doorsData.map((door, idx) => (
-              <motion.button
+              <TiltCard4D
                 key={door.id}
+                as="button"
                 type="button"
                 className={`polaroid-door-card ${openingDoorId === door.id ? 'is-opening' : ''}`}
                 initial={{ opacity: 0, y: 16 }}
@@ -139,7 +140,7 @@ export default function CorridorHUD({
                   <h3>{door.title}</h3>
                   <p>{door.tagline}.</p>
                 </div>
-              </motion.button>
+              </TiltCard4D>
             ))}
           </div>
         </section>

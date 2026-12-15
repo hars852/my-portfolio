@@ -156,10 +156,11 @@ export default function AboutRoom() {
                   <motion.div
                     key="page-timeline"
                     className="book-page-spread"
-                    initial={{ rotateY: -22, opacity: 0 }}
+                    style={{ transformOrigin: 'left center', backfaceVisibility: 'hidden' }}
+                    initial={{ rotateY: -28, opacity: 0 }}
                     animate={{ rotateY: 0, opacity: 1 }}
-                    exit={{ rotateY: 22, opacity: 0 }}
-                    transition={{ duration: 0.45, ease: 'easeInOut' }}
+                    exit={{ rotateY: 28, opacity: 0 }}
+                    transition={{ type: 'spring', stiffness: 130, damping: 18 }}
                   >
                     <div className="journal-timeline-path">
                       {journeyMilestones.map((m, mi) => (
@@ -178,10 +179,11 @@ export default function AboutRoom() {
                   <motion.div
                     key="page-narrative"
                     className="book-page-spread book-narrative-page"
-                    initial={{ rotateY: 22, opacity: 0 }}
+                    style={{ transformOrigin: 'left center', backfaceVisibility: 'hidden' }}
+                    initial={{ rotateY: 28, opacity: 0 }}
                     animate={{ rotateY: 0, opacity: 1 }}
-                    exit={{ rotateY: -22, opacity: 0 }}
-                    transition={{ duration: 0.45, ease: 'easeInOut' }}
+                    exit={{ rotateY: -28, opacity: 0 }}
+                    transition={{ type: 'spring', stiffness: 130, damping: 18 }}
                   >
                     {profileData.bioParagraphs.map((para, pi) => (
                       <p key={pi}>{para}</p>
@@ -214,9 +216,9 @@ export default function AboutRoom() {
               <motion.div
                 key={idx}
                 className="manila-folder-card"
-                style={{ '--folder-bg': folderColors[idx % folderColors.length] }}
-                whileHover={{ y: -6, rotate: idx % 2 === 0 ? -0.6 : 0.6 }}
-                transition={{ type: 'spring', stiffness: 240, damping: 16 }}
+                style={{ '--folder-bg': folderColors[idx % folderColors.length], transformStyle: 'preserve-3d' }}
+                whileHover={{ y: -8, z: 22, rotate: idx % 2 === 0 ? -0.8 : 0.8 }}
+                transition={{ type: 'spring', stiffness: 180, damping: 16 }}
               >
                 <div className="manila-folder-tab">
                   <span>0{idx + 1} · {item.title}</span>

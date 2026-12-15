@@ -7,14 +7,16 @@
   width: 100%;
   min-height: 100vh;
   overflow: hidden;
-  background: #f2e8d5;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  background: #f7f2e7;
   color: #2b2118;
   font-family: "Inter", system-ui, sans-serif;
 }
 
 .world-viewport.phase-room {
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .three-world-canvas {
@@ -24,20 +26,36 @@
   pointer-events: auto;
 }
 
-/* Aged Sketchbook Paper Backdrop */
+/* Layer 1: Aged Sketchbook Paper & Drafting Grid Plane */
 .world-liquid-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse 75% 55% at 50% 15%,
-      rgba(196, 158, 108, 0.14),
-      transparent 70%
-    ),
-    linear-gradient(180deg, #f8f1e3 0%, #f2e8d5 55%, #e8dac0 100%);
+  background-color: #f7f2e7;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 22% 18%, rgba(217, 188, 146, 0.24), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 82% 82%, rgba(196, 158, 108, 0.2), transparent 65%),
+    linear-gradient(rgba(139, 94, 60, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 94, 60, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+}
+
+.tilt-4d-card {
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: box-shadow 0.25s ease;
+}
+
+.room-shell {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.room-inner-container {
+  perspective: 1400px;
+  transform-style: preserve-3d;
 }
 
 .liquid-orb {
@@ -2310,7 +2328,11 @@
 .utility-standalone-shell {
   width: 100%;
   min-height: 100vh;
-  background: linear-gradient(180deg, #f8f1e3 0%, #f2e8d5 55%, #e8dac0 100%);
+  background-color: #f4ebd9;
+  background-image:
+    linear-gradient(rgba(139, 94, 60, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 94, 60, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
   color: #2b2118;
   padding: 24px 24px 64px;
   font-family: "Inter", system-ui, sans-serif;
@@ -2373,10 +2395,67 @@
 
 .utility-standalone-shell .resume-preview,
 .utility-standalone-shell .glass {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 32px;
   background: #fbf3e2;
   border: 2px solid #2b2118;
+  outline: 1.5px dashed rgba(43, 33, 24, 0.3);
+  outline-offset: -8px;
   border-radius: 8px;
   box-shadow: 5px 6px 0 #2b2118;
+  color: #2b2118;
+}
+
+.utility-standalone-shell .achievement-item {
+  display: block;
+  position: relative;
+  padding-left: 14px;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #2b2118;
+}
+
+.utility-standalone-shell .achievement-item::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #8c4a27;
+  font-weight: 700;
+}
+
+.utility-standalone-shell .resume-header-section {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+
+.utility-standalone-shell .resume-body {
+  gap: 24px;
+}
+
+.resume-pin-tl {
+  left: 26px;
+  transform: none;
+}
+
+.resume-pin-tr {
+  left: auto;
+  right: 26px;
+  transform: none;
+}
+
+.sketch-resume-btn {
+  position: relative;
+}
+
+.btn-clip-icon {
+  transform: rotate(15deg);
+}
+
+.resume-summary-copy {
   color: #2b2118;
 }
 
@@ -2415,6 +2494,180 @@
   border: 1.5px solid #2b2118;
   color: #2b2118;
   border-radius: 4px;
+}
+
+/* Hire Me Recruiter Portal — 1990s Sketchbook Theme Overrides */
+.utility-standalone-shell .hire-page {
+  padding: 12px 0 40px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.utility-standalone-shell .hire-back-btn {
+  background: #fbf3e2;
+  border: 2px solid #2b2118;
+  border-radius: 6px;
+  color: #2b2118;
+  box-shadow: 2px 3px 0 #2b2118;
+}
+
+.utility-standalone-shell .hire-back-btn:hover {
+  background: #fff9ec;
+  border-color: #b45339;
+  color: #b45339;
+  box-shadow: 3px 4px 0 #2b2118;
+}
+
+.utility-standalone-shell .hire-hero-card,
+.utility-standalone-shell .hire-card-item,
+.utility-standalone-shell .hire-details-card {
+  overflow: visible;
+  background: #fbf3e2;
+  border: 2px solid #2b2118;
+  outline: 1.5px dashed rgba(43, 33, 24, 0.3);
+  outline-offset: -8px;
+  border-radius: 8px;
+  box-shadow: 5px 6px 0 #2b2118;
+  color: #2b2118;
+}
+
+.utility-standalone-shell .hire-card-item:hover {
+  border-color: #b45339;
+  box-shadow: 7px 9px 0 #2b2118;
+}
+
+.utility-standalone-shell .hire-card-item.email-featured {
+  background: #fff9ec;
+  border-color: #2b2118;
+}
+
+.utility-standalone-shell .hire-hero-avatar-ring {
+  background: #8c5a35;
+  animation: none;
+}
+
+.utility-standalone-shell .hire-hero-avatar {
+  background: #f2e4c9;
+  border: 2.5px solid #2b2118;
+  color: #2b2118;
+  font-family: "Caveat", cursive;
+  font-size: 34px;
+}
+
+.utility-standalone-shell .hire-hero-dot {
+  background: #2d6a4f;
+  border-color: #fbf3e2;
+  animation: none;
+}
+
+.utility-standalone-shell .hire-hero-badge {
+  background: #dcead7;
+  border: 1.5px solid #2d6a4f;
+  color: #1f4d2e;
+  font-family: "Courier Prime", monospace;
+  border-radius: 4px;
+}
+
+.utility-standalone-shell .hire-hero-name {
+  font-family: "Caveat", cursive;
+  font-size: 34px;
+  color: #2b2118;
+}
+
+.utility-standalone-shell .hire-hero-role,
+.utility-standalone-shell .hire-hero-tags,
+.utility-standalone-shell .hire-section-heading p,
+.utility-standalone-shell .hire-card-body-text,
+.utility-standalone-shell .hire-why-item p {
+  color: #4a3728;
+}
+
+.utility-standalone-shell .hire-hero-role strong,
+.utility-standalone-shell .grad-icon {
+  color: #8c4a27;
+}
+
+.utility-standalone-shell .hire-stat-box {
+  background: #fff9ec;
+  border: 1.5px solid #2b2118;
+  border-radius: 6px;
+  box-shadow: 2px 3px 0 #2b2118;
+}
+
+.utility-standalone-shell .hire-stat-number {
+  font-family: "Caveat", cursive;
+  font-size: 28px;
+  color: #b45339;
+}
+
+.utility-standalone-shell .hire-stat-label {
+  color: #5c4636;
+  font-family: "Courier Prime", monospace;
+}
+
+.utility-standalone-shell .hire-section-heading h3 {
+  font-family: "Caveat", cursive;
+  font-size: 30px;
+  color: #2b2118;
+}
+
+.utility-standalone-shell .hire-card-icon {
+  background: #f2e4c9 !important;
+  border: 1.5px solid #2b2118 !important;
+  color: #2b2118 !important;
+  border-radius: 6px;
+}
+
+.utility-standalone-shell .hire-card-pill {
+  background: #f2e4c9;
+  border: 1.5px solid #2b2118;
+  color: #7c4a2d;
+  font-family: "Courier Prime", monospace;
+  border-radius: 4px;
+}
+
+.utility-standalone-shell .hire-card-pill.pill-green {
+  background: #dcead7;
+  border-color: #2d6a4f;
+  color: #1f4d2e;
+}
+
+.utility-standalone-shell .hire-card-title {
+  font-family: "Caveat", cursive;
+  font-size: 25px;
+  color: #2b2118;
+}
+
+.utility-standalone-shell .hire-card-email-val,
+.utility-standalone-shell .hire-details-title,
+.utility-standalone-shell .hire-val,
+.utility-standalone-shell .hire-why-item strong {
+  color: #2b2118;
+}
+
+.utility-standalone-shell .hire-label {
+  color: #7c4a2d;
+  font-family: "Courier Prime", monospace;
+}
+
+.utility-standalone-shell .hire-val.highlight-green {
+  color: #2d6a4f;
+}
+
+.utility-standalone-shell .hire-details-title {
+  font-family: "Caveat", cursive;
+  font-size: 26px;
+  border-bottom: 1.5px dashed rgba(43, 33, 24, 0.3);
+}
+
+.utility-standalone-shell .sketch-wa-btn {
+  background: #2d6a4f;
+  border-color: #2b2118;
+  color: #fff9ec;
+}
+
+.utility-standalone-shell .sketch-wa-btn:hover {
+  background: #22543d;
 }
 
 /* ==========================================================================
@@ -4648,7 +4901,7 @@
 .corridor-hud.sketch-chapters-overlay {
   position: relative;
   min-height: 100vh;
-  overflow-y: auto;
+  overflow: visible;
   pointer-events: auto;
   justify-content: flex-start;
   gap: 24px;
@@ -4781,6 +5034,32 @@
   right: 14px;
   color: #4a3728;
   transform: rotate(14deg);
+}
+
+.filter-tab-active-bg {
+  position: absolute;
+  inset: 0;
+  background: #b45339;
+  border-radius: 3px;
+  z-index: 0;
+}
+
+.folder-tab-active-bg {
+  position: absolute;
+  inset: 0;
+  background: #fbf3e2;
+  border-radius: 6px 6px 0 0;
+  z-index: 1;
+}
+
+.sketch-filter-tab.active {
+  background: transparent;
+  color: #fff9ec;
+}
+
+.sketch-folder-tab.active {
+  background: transparent;
+  color: #2b2118;
 }
 
 @media (prefers-reduced-motion: reduce) {

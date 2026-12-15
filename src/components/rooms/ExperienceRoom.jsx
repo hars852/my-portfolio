@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Briefcase, CheckCircle2, Settings } from 'lucide-react'
 import { experienceData, skillCategoriesData } from '../../data/portfolioData'
+import TiltCard4D from '../effects/TiltCard4D'
 
 export default function ExperienceRoom() {
   const [activeCatIndex, setActiveCatIndex] = useState(0)
@@ -53,15 +54,16 @@ export default function ExperienceRoom() {
         </div>
       </div>
 
-      {/* Side-by-Side Pinned Experience Cards */}
+      {/* Side-by-Side 4D Pinned Experience Cards */}
       <section className="sketch-exp-grid">
         {experienceData.map((exp, idx) => (
-          <motion.article
+          <TiltCard4D
             key={idx}
+            as="article"
             className="sketch-exp-card"
             style={{ '--card-rot': `${idx === 0 ? -0.5 : 0.6}deg` }}
-            whileHover={{ y: -4, rotate: 0 }}
-            transition={{ type: 'spring', stiffness: 180, damping: 16 }}
+            maxTilt={3.5}
+            liftZ={16}
           >
             <span className="pushpin pin-red" aria-hidden="true" />
             <span className="tape-corner tc-tl" aria-hidden="true" />
@@ -97,7 +99,7 @@ export default function ExperienceRoom() {
                 <span key={ti} className="sketch-exp-tag">{tag}</span>
               ))}
             </div>
-          </motion.article>
+          </TiltCard4D>
         ))}
       </section>
 
@@ -120,16 +122,27 @@ export default function ExperienceRoom() {
         </div>
 
         <div className="sketch-folder-tabs">
-          {skillCategoriesData.map((cat, idx) => (
-            <button
-              key={cat.title}
-              type="button"
-              className={`sketch-folder-tab ${idx === activeCatIndex ? 'active' : ''}`}
-              onClick={() => setActiveCatIndex(idx)}
-            >
-              {cat.title}
-            </button>
-          ))}
+          {skillCategoriesData.map((cat, idx) => {
+            const isActive = idx === activeCatIndex
+            return (
+              <button
+                key={cat.title}
+                type="button"
+                className={`sketch-folder-tab ${isActive ? 'active' : ''}`}
+                style={{ position: 'relative' }}
+                onClick={() => setActiveCatIndex(idx)}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="expFolderTab"
+                    className="folder-tab-active-bg"
+                    transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                  />
+                )}
+                <span style={{ position: 'relative', zIndex: 2 }}>{cat.title}</span>
+              </button>
+            )
+          })}
         </div>
 
         <div className="sketch-matrix-panel">

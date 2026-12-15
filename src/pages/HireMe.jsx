@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import {
   Mail, Phone, FileText, ArrowRight, ArrowLeft, Check, Copy,
-  Sparkles, CheckCircle2, ExternalLink, Briefcase, GraduationCap,
-  MapPin, Clock, Award, ShieldCheck
+  Sparkles, CheckCircle2, ExternalLink, Briefcase, ShieldCheck
 } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
+import TiltCard4D from '../components/effects/TiltCard4D'
 import './HireMe.css'
 import './Page.css'
 
@@ -73,7 +73,9 @@ export default function HireMe() {
       </div>
 
       {/* Hero Overview Card */}
-      <div className="hire-hero-card glass">
+      <TiltCard4D className="hire-hero-card glass" maxTilt={2} liftZ={12}>
+        <span className="pushpin pin-red resume-pin-tl" aria-hidden="true" />
+        <span className="pushpin pin-red resume-pin-tr" aria-hidden="true" />
         <div className="hire-hero-left">
           <div className="hire-hero-avatar-wrap">
             <div className="hire-hero-avatar-ring" />
@@ -113,7 +115,7 @@ export default function HireMe() {
             <span className="hire-stat-label">Primary Stack Focus</span>
           </div>
         </div>
-      </div>
+      </TiltCard4D>
 
       {/* Quick Recruiter Channels Grid */}
       <div className="hire-section-heading">
@@ -123,7 +125,9 @@ export default function HireMe() {
 
       <div className="hire-grid-channels">
         {/* Email Card (Primary) */}
-        <div className="hire-card-item email-featured glass">
+        <TiltCard4D className="hire-card-item email-featured glass" maxTilt={3.5} liftZ={14}>
+          <span className="tape-corner tc-tl" aria-hidden="true" />
+          <span className="tape-corner tc-br" aria-hidden="true" />
           <div className="hire-card-top">
             <div className="hire-card-icon email-icon">
               <Mail size={24} />
@@ -144,14 +148,15 @@ export default function HireMe() {
               <ArrowRight size={15} />
             </a>
             <button type="button" className="btn-outline" onClick={handleCopyEmail}>
-              {copiedEmail ? <Check size={14} color="var(--green)" /> : <Copy size={14} />}
+              {copiedEmail ? <Check size={14} color="#2d6a4f" /> : <Copy size={14} />}
               <span>{copiedEmail ? 'Copied Email' : 'Copy'}</span>
             </button>
           </div>
-        </div>
+        </TiltCard4D>
 
         {/* LinkedIn Card */}
-        <div className="hire-card-item glass">
+        <TiltCard4D className="hire-card-item glass" maxTilt={3.5} liftZ={14}>
+          <span className="pushpin pin-red" aria-hidden="true" />
           <div className="hire-card-top">
             <div className="hire-card-icon linkedin-icon">
               <LinkedInIcon />
@@ -175,10 +180,11 @@ export default function HireMe() {
               <ExternalLink size={15} />
             </a>
           </div>
-        </div>
+        </TiltCard4D>
 
         {/* WhatsApp & Direct Call Card */}
-        <div className="hire-card-item glass">
+        <TiltCard4D className="hire-card-item glass" maxTilt={3.5} liftZ={14}>
+          <span className="pushpin pin-red" aria-hidden="true" />
           <div className="hire-card-top">
             <div className="hire-card-icon whatsapp-icon">
               <WhatsAppIcon />
@@ -195,8 +201,7 @@ export default function HireMe() {
               href="https://wa.me/919313945479?text=Hi%20Harsh,%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20job%20opportunity."
               target="_blank"
               rel="noreferrer"
-              className="btn-primary"
-              style={{ background: '#25d366', borderColor: '#25d366' }}
+              className="btn-primary sketch-wa-btn"
             >
               <span>WhatsApp Chat</span>
               <ArrowRight size={15} />
@@ -206,13 +211,15 @@ export default function HireMe() {
               <span>Call</span>
             </a>
             <button type="button" className="btn-outline" onClick={handleCopyPhone} title="Copy phone number">
-              {copiedPhone ? <Check size={14} color="var(--green)" /> : <Copy size={14} />}
+              {copiedPhone ? <Check size={14} color="#2d6a4f" /> : <Copy size={14} />}
             </button>
           </div>
-        </div>
+        </TiltCard4D>
 
         {/* Resume Card */}
-        <div className="hire-card-item glass">
+        <TiltCard4D className="hire-card-item glass" maxTilt={3.5} liftZ={14}>
+          <span className="tape-corner tc-tl" aria-hidden="true" />
+          <span className="tape-corner tc-br" aria-hidden="true" />
           <div className="hire-card-top">
             <div className="hire-card-icon resume-icon">
               <FileText size={24} />
@@ -230,12 +237,13 @@ export default function HireMe() {
               <ArrowRight size={15} />
             </Link>
           </div>
-        </div>
+        </TiltCard4D>
       </div>
 
       {/* Recruiter At-A-Glance Information Table */}
       <div className="hire-details-grid">
-        <div className="hire-details-card glass">
+        <TiltCard4D className="hire-details-card glass" maxTilt={2.5} liftZ={12}>
+          <span className="pushpin pin-red" aria-hidden="true" />
           <h3 className="hire-details-title">
             <Briefcase size={18} className="grad-icon" />
             <span>Candidate Overview &amp; Fit</span>
@@ -270,37 +278,38 @@ export default function HireMe() {
               <span className="hire-val">Full-time, Contract, Remote, Hybrid, or On-site Relocation</span>
             </div>
           </div>
-        </div>
+        </TiltCard4D>
 
-        <div className="hire-details-card glass">
+        <TiltCard4D className="hire-details-card glass" maxTilt={2.5} liftZ={12}>
+          <span className="pushpin pin-red" aria-hidden="true" />
           <h3 className="hire-details-title">
             <ShieldCheck size={18} className="grad-icon" />
             <span>Why Hire Harsh Prajapati?</span>
           </h3>
           <div className="hire-why-list">
             <div className="hire-why-item">
-              <CheckCircle2 size={18} color="var(--purple)" style={{ flexShrink: 0, marginTop: 2 }} />
+              <CheckCircle2 size={18} color="#2d6a4f" style={{ flexShrink: 0, marginTop: 2 }} />
               <div>
                 <strong>Proven CRM &amp; Workflow Architecture:</strong>
                 <p>Contributed to high-volume enterprise platforms including Native-Shipper CRM, Temu-Connector CRM, and Shopdot with automated workflows.</p>
               </div>
             </div>
             <div className="hire-why-item">
-              <CheckCircle2 size={18} color="var(--purple)" style={{ flexShrink: 0, marginTop: 2 }} />
+              <CheckCircle2 size={18} color="#2d6a4f" style={{ flexShrink: 0, marginTop: 2 }} />
               <div>
                 <strong>AI-Assisted Engineering:</strong>
                 <p>Leverages AI Agents, modern LLM workflows, and prompt engineering to accelerate feature delivery, testing, and debugging.</p>
               </div>
             </div>
             <div className="hire-why-item">
-              <CheckCircle2 size={18} color="var(--purple)" style={{ flexShrink: 0, marginTop: 2 }} />
+              <CheckCircle2 size={18} color="#2d6a4f" style={{ flexShrink: 0, marginTop: 2 }} />
               <div>
                 <strong>Agile Collaboration &amp; Clean Code:</strong>
                 <p>Strong Git version control habits, reusable component architectures, cross-browser compatibility, and seamless REST API integrations.</p>
               </div>
             </div>
           </div>
-        </div>
+        </TiltCard4D>
       </div>
     </div>
   )

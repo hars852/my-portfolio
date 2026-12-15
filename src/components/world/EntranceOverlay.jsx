@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { ArrowRight, FileText, Sparkles, Paperclip } from 'lucide-react'
 import { profileData, projectsData } from '../../data/portfolioData'
 
@@ -10,19 +11,28 @@ export default function EntranceOverlay({ onEnter, isEntering }) {
       {/* Top Taped Labels */}
       <div className="entrance-top-bar">
         <div className="sketch-top-left">
-          <div className="sketch-taped-label">
+          <motion.div
+            className="sketch-taped-label"
+            initial={{ y: -12, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ type: 'spring', stiffness: 160, damping: 18 }}
+          >
             <span className="tape-strip" aria-hidden="true" />
             <span className="hp-status-dot" />
             <span>{profileData.location} · {profileData.currentCompany}</span>
-          </div>
+          </motion.div>
 
-          <div className="sketch-hp-badge">
+          <motion.div
+            className="sketch-hp-badge"
+            whileHover={{ rotate: 2, scale: 1.04 }}
+            transition={{ type: 'spring', stiffness: 200, damping: 14 }}
+          >
             <div className="sketch-hp-circle">
               <strong>HP</strong>
               <small>MERN · AI</small>
             </div>
             <span className="sketch-online-tag">● ONLINE</span>
-          </div>
+          </motion.div>
         </div>
 
         <div className="entrance-quick-links">
@@ -40,34 +50,45 @@ export default function EntranceOverlay({ onEnter, isEntering }) {
       {/* Right-Side Pinned Paper Notes */}
       <div className="sketch-pinned-notes" aria-hidden="true">
         {pinnedNotes.map((project, idx) => (
-          <div
+          <motion.div
             key={project.id}
             className="sketch-paper-note"
             style={{ '--note-rot': `${idx % 2 === 0 ? -1.8 : 1.5}deg` }}
+            initial={{ x: 24, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ type: 'spring', stiffness: 140, damping: 18, delay: 0.1 + idx * 0.08 }}
           >
             <Paperclip size={15} className="note-paperclip" />
             <div className="note-title">{project.name}</div>
             <div className="note-sub">{project.status}</div>
-          </div>
+          </motion.div>
         ))}
       </div>
 
       {/* Center Aged Parchment Paper Banner */}
-      <div className="entrance-center sketch-parchment-card">
+      <motion.div
+        className="entrance-center sketch-parchment-card"
+        initial={{ y: 24, opacity: 0, scale: 0.96 }}
+        animate={{ y: 0, opacity: 1, scale: 1 }}
+        transition={{ type: 'spring', stiffness: 140, damping: 18 }}
+      >
         <div className="tape-strip tape-center" aria-hidden="true" />
         <div className="entrance-eyebrow">✎ INTERACTIVE 3D PORTFOLIO WORLD</div>
         <h1 className="entrance-title sketch-hand-title">{profileData.name}</h1>
         <p className="entrance-role">{profileData.designation}</p>
-        <button
+        <motion.button
           type="button"
           className="enter-world-btn sketch-enter-btn"
           onClick={onEnter}
           disabled={isEntering}
+          whileHover={{ scale: 1.03, y: -2 }}
+          whileTap={{ scale: 0.96, y: 2 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 18 }}
         >
-          <span>{isEntering ? 'Opening Sketchbook...' : 'Enter My World'}</span>
+          <span>{isEntering ? 'Opening Doors...' : 'Enter My World'}</span>
           <ArrowRight size={18} />
-        </button>
-      </div>
+        </motion.button>
+      </motion.div>
     </div>
   )
 }

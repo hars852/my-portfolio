@@ -1,38 +1,10 @@
-import { useState, useEffect } from 'react'
-import { Download, Eye, X, ExternalLink, FileText, MapPin, Phone, Mail, CheckCircle2 } from 'lucide-react'
+import { Download, ExternalLink, Paperclip } from 'lucide-react'
+import TiltCard4D from '../components/effects/TiltCard4D'
 import './Page.css'
 
-export default function Resume() {
-  const [showFullResume, setShowFullResume] = useState(false)
-
-  // Close modal on Escape key and lock background scroll while open
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setShowFullResume(false)
-    }
-    if (showFullResume) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [showFullResume])
-
-  const handleDownloadPDF = () => {
-    const prevTitle = document.title
-    document.title = 'Harsh_Prajapati_Resume'
-    window.print()
-    setTimeout(() => {
-      document.title = prevTitle
-    }, 1500)
-  }
-
-  // Reusable Paper Document component that renders strictly as a single page
-  const PaperResumeDocument = () => (
+// Reusable Paper Document component rendered strictly as a single page for print
+function PaperResumeDocument() {
+  return (
     <div className="resume-paper-doc" onClick={(e) => e.stopPropagation()}>
       {/* Header */}
       <div className="paper-header">
@@ -168,6 +140,17 @@ export default function Resume() {
       </div>
     </div>
   )
+}
+
+export default function Resume() {
+  const handleDownloadPDF = () => {
+    const prevTitle = document.title
+    document.title = 'Harsh_Prajapati_Resume'
+    window.print()
+    setTimeout(() => {
+      document.title = prevTitle
+    }, 1500)
+  }
 
   return (
     <div className="page">
@@ -180,16 +163,20 @@ export default function Resume() {
       <div className="resume-section">
         {/* Actions Bar */}
         <div className="resume-actions">
-          <button onClick={handleDownloadPDF} className="btn-primary" style={{ cursor: 'pointer', border: 'none' }}>
+          <button onClick={handleDownloadPDF} className="btn-primary sketch-resume-btn" style={{ cursor: 'pointer' }}>
+            <Paperclip size={14} className="btn-clip-icon" aria-hidden="true" />
             <Download size={16} /> Download PDF (1-Page)
-          </button>
-          <button onClick={() => setShowFullResume(true)} className="btn-outline" style={{ cursor: 'pointer' }}>
-            <Eye size={16} /> View Full Resume
           </button>
         </div>
 
         {/* Dashboard Glass Resume Preview (Matches Single-Page Layout) */}
-        <div className="resume-preview glass">
+        <TiltCard4D
+          className="resume-preview glass sketch-resume-sheet"
+          maxTilt={1.5}
+          liftZ={10}
+        >
+          <span className="pushpin pin-red resume-pin-tl" aria-hidden="true" />
+          <span className="pushpin pin-red resume-pin-tr" aria-hidden="true" />
           <div className="resume-header-section">
             <div>
               <div className="resume-name-big">HARSH PRAJAPATI</div>
@@ -205,9 +192,9 @@ export default function Resume() {
           </div>
 
           {/* Professional Summary */}
-          <div style={{ marginBottom: 24, paddingBottom: 16, borderBottom: '1px solid var(--border)' }}>
+          <div style={{ marginBottom: 24, paddingBottom: 16, borderBottom: '1.5px dashed rgba(43, 33, 24, 0.3)' }}>
             <div className="resume-section-title">Professional Summary</div>
-            <p style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.7, margin: 0 }}>
+            <p className="resume-summary-copy" style={{ fontSize: 13.5, lineHeight: 1.7, margin: 0 }}>
               Frontend &amp; MERN Stack Developer with professional experience building CRM systems,
               business platforms, scalable web applications, and AI-assisted workflows. Currently working
               at <strong>Limbani Software</strong>, leveraging React.js, Node.js, Express.js, MongoDB,
@@ -322,50 +309,13 @@ export default function Resume() {
               </div>
             </div>
           </div>
-        </div>
+        </TiltCard4D>
       </div>
 
-      {/* Hidden container strictly for printing clean single-page document if modal is not open */}
+      {/* Hidden container strictly for printing clean single-page document */}
       <div className="print-only-doc">
         <PaperResumeDocument />
       </div>
-
-      {/* FULL RESUME MODAL / 1-PAGE DOCUMENT VIEWER */}
-      {showFullResume && (
-        <div className="resume-modal-overlay" onClick={() => setShowFullResume(false)}>
-          {/* Modal Toolbar */}
-          <div className="resume-modal-toolbar" onClick={(e) => e.stopPropagation()}>
-            <div className="resume-modal-title">
-              <FileText size={16} className="resume-modal-title-icon" />
-              <span>Harsh_Prajapati_Resume.pdf</span>
-              <span className="resume-modal-badge">A4 · 1 Page</span>
-            </div>
-            <div className="resume-modal-actions">
-              <button
-                onClick={handleDownloadPDF}
-                className="btn-primary resume-modal-dl-btn"
-              >
-                <Download size={15} />
-                <span>Download PDF</span>
-              </button>
-              <button
-                onClick={() => setShowFullResume(false)}
-                className="modal-close-btn"
-                title="Close (Esc)"
-                aria-label="Close resume preview"
-              >
-                <X size={16} />
-                <span>Close</span>
-              </button>
-            </div>
-          </div>
-
-          {/* 1-Page Paper Resume Sheet */}
-          <div className="resume-paper-stage" onClick={(e) => e.stopPropagation()}>
-            <PaperResumeDocument />
-          </div>
-        </div>
-      )}
     </div>
   )
 }
