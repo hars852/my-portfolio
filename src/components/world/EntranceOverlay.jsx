@@ -65,6 +65,33 @@ export default function EntranceOverlay({ onEnter, isEntering }) {
         ))}
       </div>
 
+      {/* Mobile Centerpiece: Hand-Sketched Arched Wooden Double Doors */}
+      <div
+        className={`mobile-sketch-doorway ${isEntering ? 'is-opening' : ''}`}
+        onClick={onEnter}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') onEnter()
+        }}
+        aria-label="Tap door to open interactive portfolio"
+      >
+        <div className="mobile-door-arch">
+          <span className="mobile-door-banner">PORTAL TO INTERACTIVE WORLD</span>
+        </div>
+        <div className="mobile-door-frame">
+          <div className="mobile-door-panel mobile-door-left">
+            <div className="mobile-door-grain" />
+            <div className="mobile-door-handle" />
+          </div>
+          <div className="mobile-door-panel mobile-door-right">
+            <div className="mobile-door-grain" />
+            <div className="mobile-door-handle" />
+          </div>
+        </div>
+        <span className="mobile-door-cue">Tap door to open!</span>
+      </div>
+
       {/* Center Aged Parchment Paper Banner */}
       <motion.div
         className="entrance-center sketch-parchment-card"

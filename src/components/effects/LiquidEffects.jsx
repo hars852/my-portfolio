@@ -40,6 +40,7 @@ export function LiquidCursor() {
     return !isTouch && !reduced
   })
   const [hovering, setHovering] = useState(false)
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     if (!enabled) return
@@ -51,12 +52,15 @@ export function LiquidCursor() {
     const onMove = (e) => {
       target.x = e.clientX
       target.y = e.clientY
+      setVisible(true)
       if (innerRef.current) {
         innerRef.current.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`
       }
-      const el = e.target?.closest?.('a, button, [data-cursor="interactive"]')
+      const el = e.target?.closest?.('a, button, input, textarea, select, label, [role="button"], [data-cursor="interactive"]')
       setHovering(Boolean(el))
     }
+
+    const onLeave = () => setVisible(false)
 
     const loop = () => {
       pos.x += (target.x - pos.x) * 0.16
@@ -68,13 +72,17 @@ export function LiquidCursor() {
     }
 
     window.addEventListener('mousemove', onMove, { passive: true })
+    document.addEventListener('mouseleave', onLeave)
+    window.addEventListener('blur', onLeave)
     rafId = requestAnimationFrame(loop)
 
     return () => {
       window.removeEventListener('mousemove', onMove)
+      document.removeEventListener('mouseleave', onLeave)
+      window.removeEventListener('blur', onLeave)
       cancelAnimationFrame(rafId)
     }
-  }, [])
+  }, [enabled])
 
   if (!enabled) return null
 
@@ -82,12 +90,12 @@ export function LiquidCursor() {
     <>
       <div
         ref={outerRef}
-        className={`liquid-cursor-outer ${hovering ? 'is-hovering' : ''}`}
+        className={`liquid-cursor-outer ${hovering ? 'is-hovering' : ''} ${visible ? 'is-visible' : ''}`}
         aria-hidden="true"
       />
       <div
         ref={innerRef}
-        className={`liquid-cursor-inner ${hovering ? 'is-hovering' : ''}`}
+        className={`liquid-cursor-inner ${hovering ? 'is-hovering' : ''} ${visible ? 'is-visible' : ''}`}
         aria-hidden="true"
       />
     </>

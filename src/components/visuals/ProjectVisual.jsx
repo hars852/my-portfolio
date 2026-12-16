@@ -1,9 +1,25 @@
+import { useState, useEffect } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+
 /**
  * Bespoke interactive product exhibition visuals for each portfolio project.
- * Renders rich, crisp UI compositions with zero external broken-image risk.
+ * Renders real project screenshots when available, with a gallery switcher in stage/modal views.
  */
 export default function ProjectVisual({ project, variant = 'card' }) {
-  const { previewType, name, accent } = project
+  const { previewType, name, accent, images } = project
+  const [imgIndex, setImgIndex] = useState(0)
+
+  useEffect(() => {
+    setImgIndex(0)
+  }, [project.id])
+
+  const hasImages = Array.isArray(images) && images.length > 0
+  const showGalleryControls = hasImages && images.length > 1 && variant !== 'card'
+
+  const stepImage = (e, dir) => {
+    e.stopPropagation()
+    setImgIndex((prev) => (prev + dir + images.length) % images.length)
+  }
 
   return (
     <div
@@ -22,7 +38,41 @@ export default function ProjectVisual({ project, variant = 'card' }) {
       </div>
 
       <div className="pv-viewport">
-        {previewType === 'ecommerce' && (
+        {hasImages && (
+          <div className="pv-gallery">
+            <img
+              src={images[imgIndex]}
+              alt={`${name} screenshot ${imgIndex + 1}`}
+              className="pv-gallery-img"
+              loading="lazy"
+            />
+            {showGalleryControls && (
+              <>
+                <button
+                  type="button"
+                  className="pv-gallery-nav pv-gallery-prev"
+                  onClick={(e) => stepImage(e, -1)}
+                  aria-label="Previous screenshot"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="pv-gallery-nav pv-gallery-next"
+                  onClick={(e) => stepImage(e, 1)}
+                  aria-label="Next screenshot"
+                >
+                  <ChevronRight size={16} />
+                </button>
+                <div className="pv-gallery-counter">
+                  {imgIndex + 1} / {images.length}
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {!hasImages && previewType === 'ecommerce' && (
           <div className="pv-ui pv-ui-ecommerce">
             <div className="pv-ui-sidebar">
               <div className="pv-pill pv-pill-active">Catalog</div>
@@ -57,7 +107,7 @@ export default function ProjectVisual({ project, variant = 'card' }) {
           </div>
         )}
 
-        {previewType === 'streaming' && (
+        {!hasImages && previewType === 'streaming' && (
           <div className="pv-ui pv-ui-streaming">
             <div className="pv-stream-hero">
               <span className="pv-stream-tag">ORIGINAL SERIES</span>
@@ -76,7 +126,7 @@ export default function ProjectVisual({ project, variant = 'card' }) {
           </div>
         )}
 
-        {previewType === 'restaurant' && (
+        {!hasImages && previewType === 'restaurant' && (
           <div className="pv-ui pv-ui-restaurant">
             <div className="pv-food-header">
               <span>Chef&apos;s Menu</span>
@@ -103,7 +153,7 @@ export default function ProjectVisual({ project, variant = 'card' }) {
           </div>
         )}
 
-        {previewType === 'dating' && (
+        {!hasImages && previewType === 'dating' && (
           <div className="pv-ui pv-ui-dating">
             <div className="pv-dating-steps">
               <span className="active" />
@@ -122,7 +172,7 @@ export default function ProjectVisual({ project, variant = 'card' }) {
           </div>
         )}
 
-        {previewType === 'books' && (
+        {!hasImages && previewType === 'books' && (
           <div className="pv-ui pv-ui-books">
             <div className="pv-search-bar">Search titles, authors, ISBN...</div>
             <div className="pv-book-shelf">

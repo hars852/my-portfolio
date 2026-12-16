@@ -103,8 +103,10 @@ export default function WorldExperience() {
         setTransitionState({ active: false, accent: '#8b5e3c', label: '' })
       }, 1550)
     } else {
-      setEnteredCorridor(true)
-      setEnteringWorld(false)
+      setTimeout(() => {
+        setEnteredCorridor(true)
+        setEnteringWorld(false)
+      }, 850)
     }
   }, [enteringWorld, webglSupported])
 

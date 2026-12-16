@@ -120,13 +120,20 @@
   );
   pointer-events: none;
   z-index: 9999;
+  opacity: 0;
   transition:
+    opacity 0.2s ease,
     width 0.25s ease,
     height 0.25s ease,
     top 0.25s ease,
     left 0.25s ease,
-    border-color 0.25s ease;
+    border-color 0.25s ease,
+    background 0.25s ease;
   will-change: transform;
+}
+
+.liquid-cursor-outer.is-visible {
+  opacity: 1;
 }
 
 .liquid-cursor-outer.is-hovering {
@@ -150,9 +157,60 @@
   height: 6px;
   border-radius: 50%;
   background: #f8fafc;
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.65);
   pointer-events: none;
   z-index: 10000;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    width 0.2s ease,
+    height 0.2s ease,
+    top 0.2s ease,
+    left 0.2s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
   will-change: transform;
+}
+
+.liquid-cursor-inner.is-visible {
+  opacity: 1;
+}
+
+.liquid-cursor-inner.is-hovering {
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  background: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+}
+
+[data-theme="light"] .liquid-cursor-outer {
+  border-color: rgba(109, 40, 217, 0.5);
+  background: radial-gradient(
+    circle,
+    rgba(109, 40, 217, 0.1),
+    transparent 70%
+  );
+}
+
+[data-theme="light"] .liquid-cursor-outer.is-hovering {
+  border-color: #0284c7;
+  background: radial-gradient(
+    circle,
+    rgba(2, 132, 199, 0.14),
+    transparent 70%
+  );
+}
+
+[data-theme="light"] .liquid-cursor-inner {
+  background: #0f172a;
+  box-shadow: 0 0 8px rgba(15, 23, 42, 0.35);
+}
+
+[data-theme="light"] .liquid-cursor-inner.is-hovering {
+  background: #0284c7;
+  box-shadow: 0 0 10px rgba(2, 132, 199, 0.55);
 }
 
 /* Liquid Room Transition Curtain */
@@ -3248,8 +3306,9 @@
 
 .unpin-close-x {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 10px;
+  right: 10px;
+  z-index: 30;
   width: 30px;
   height: 30px;
   border-radius: 4px;
@@ -3258,6 +3317,7 @@
   color: #2b2118;
   display: grid;
   place-items: center;
+  cursor: pointer;
 }
 
 .unpin-sheet-header {
@@ -5072,5 +5132,368 @@
   }
   .liquid-hover-target:hover {
     filter: none;
+  }
+}
+
+/* Project Screenshot Gallery inside ProjectVisual */
+.pv-gallery {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.pv-gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.pv-gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  z-index: 3;
+}
+
+.pv-gallery-nav:hover {
+  background: rgba(15, 23, 42, 0.92);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.pv-gallery-prev {
+  left: 10px;
+}
+
+.pv-gallery-next {
+  right: 10px;
+}
+
+.pv-gallery-counter {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  z-index: 3;
+}
+
+/* Mobile Arched Wooden Double Doors (hidden on desktop) */
+.mobile-sketch-doorway {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sketch-entrance {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px 12px 14px;
+    background: #f7f2e7;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .sketch-pinned-notes {
+    display: none !important;
+  }
+
+  /* Compact 2-Row Top Header */
+  .entrance-top-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+  }
+
+  .sketch-top-left {
+    display: contents;
+  }
+
+  .sketch-hp-badge {
+    order: 1;
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sketch-hp-circle {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sketch-hp-circle strong {
+    font-size: 13px;
+    line-height: 1;
+  }
+
+  .sketch-hp-circle small {
+    font-size: 7px;
+    line-height: 1.1;
+  }
+
+  .sketch-online-tag {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .entrance-quick-links {
+    order: 1;
+    position: absolute;
+    top: 4px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .entrance-quick-links .hud-pill-btn {
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 6px 12px;
+    gap: 5px;
+  }
+
+  .sketch-taped-label {
+    order: 2;
+    width: 100%;
+    font-size: 11px;
+    padding: 5px 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    justify-content: center;
+  }
+
+  /* Centerpiece Arched Wooden Double Doors */
+  .mobile-sketch-doorway {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-height: 260px;
+    width: 100%;
+    margin: 8px 0;
+    cursor: pointer;
+    pointer-events: auto;
+    position: relative;
+    z-index: 6;
+    perspective: 900px;
+    user-select: none;
+  }
+
+  .mobile-door-arch {
+    background: #f2e4c9;
+    border: 2px solid #2b2118;
+    border-radius: 999px;
+    padding: 4px 14px;
+    margin-bottom: -10px;
+    z-index: 3;
+    box-shadow: 2px 2px 0 #2b2118;
+  }
+
+  .mobile-door-banner {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #2b2118;
+    white-space: nowrap;
+  }
+
+  .mobile-door-frame {
+    position: relative;
+    width: 210px;
+    height: 225px;
+    border: 3px solid #2b2118;
+    border-radius: 105px 105px 6px 6px;
+    background: #2b2118;
+    padding: 6px 6px 0;
+    display: flex;
+    gap: 4px;
+    overflow: hidden;
+    box-shadow: 4px 6px 0 rgba(43, 33, 24, 0.22);
+  }
+
+  .mobile-door-panel {
+    flex: 1;
+    height: 100%;
+    background: linear-gradient(180deg, #8b5e3c 0%, #6f4528 100%);
+    border: 2px solid #2b2118;
+    border-radius: 96px 0 0 0;
+    position: relative;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-door-right {
+    border-radius: 0 96px 0 0;
+    transform-origin: right center;
+  }
+
+  .mobile-door-left {
+    transform-origin: left center;
+  }
+
+  .mobile-sketch-doorway.is-opening .mobile-door-left {
+    transform: rotateY(-78deg);
+  }
+
+  .mobile-sketch-doorway.is-opening .mobile-door-right {
+    transform: rotateY(78deg);
+  }
+
+  .mobile-door-grain {
+    position: absolute;
+    inset: 14px 10px;
+    border: 1.5px dashed rgba(43, 33, 24, 0.38);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .mobile-door-handle {
+    position: absolute;
+    top: 54%;
+    width: 10px;
+    height: 18px;
+    border-radius: 999px;
+    background: #fbbf24;
+    border: 1.5px solid #2b2118;
+  }
+
+  .mobile-door-left .mobile-door-handle {
+    right: 8px;
+  }
+
+  .mobile-door-right .mobile-door-handle {
+    left: 8px;
+  }
+
+  .mobile-door-cue {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5c3a21;
+    letter-spacing: 0.02em;
+  }
+
+  /* Bottom Pinned Hero Card */
+  .entrance-center.sketch-parchment-card {
+    position: relative;
+    width: 92%;
+    max-width: 420px;
+    margin: 0 auto 12px;
+    padding: 16px;
+    transform: none;
+  }
+
+  .entrance-center.sketch-parchment-card .sketch-hand-title {
+    font-size: 26px;
+    line-height: 1.15;
+  }
+
+  .entrance-center.sketch-parchment-card .entrance-role {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .entrance-center.sketch-parchment-card .sketch-enter-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Corridor Polaroid Grid & Bottom Dock */
+  .fallback-corridor-grid,
+  .corridor-polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 0 16px;
+  }
+
+  .hud-bottom-dock,
+  .corridor-bottom-dock {
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+
+  .hud-bottom-dock::-webkit-scrollbar,
+  .corridor-bottom-dock::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Sub-Pages & Room Grids */
+  .room-shell-inner,
+  .sketch-projects-page,
+  .room-about,
+  .room-education,
+  .room-experience,
+  .room-contact {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .room-lead,
+  .room-body p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .projects-filter-tabs,
+  .sketch-filter-row {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+    padding-bottom: 6px;
+  }
+}
+
+@media (max-width: 639px) {
+  .fallback-corridor-grid,
+  .corridor-polaroid-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-coffee-corner,
+  .sketch-desk-props,
+  .entrance-desk-doodles {
+    transform: scale(0.55);
+    opacity: 0.6;
+    pointer-events: none;
   }
 }

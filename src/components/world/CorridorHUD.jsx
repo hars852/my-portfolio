@@ -188,8 +188,8 @@ export default function CorridorHUD({
                 >
                   <span className="dock-door-num">{door.number}</span>
                   <span className="dock-door-meta">
-                    <strong>{door.title}</strong>
-                    <small>{door.subtitle}</small>
+                    <strong>{door.number} • {door.subtitle}</strong>
+                    <small>{door.tagline}</small>
                   </span>
                 </button>
               )
